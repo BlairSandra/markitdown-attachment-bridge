@@ -15,7 +15,19 @@ attached file -> Claude calls `markitdown.convert_to_markdown` with the filename
 
 - Windows with Docker Desktop running
 - Claude Desktop
-- A local Docker image named `markitdown-mcp:latest` (the `Dockerfile` builds on it)
+- A local Docker image named `markitdown-mcp:latest`. It is **not published** on Docker Hub or ghcr under that name, so build it yourself (next section).
+
+## Build the base image first
+
+`markitdown-mcp:latest` is built from the official Dockerfile in the Microsoft MarkItDown repository:
+
+```powershell
+git clone https://github.com/microsoft/markitdown.git
+cd markitdown\packages\markitdown-mcp
+docker build -t markitdown-mcp:latest .
+```
+
+Then return to this repository and run the install step below. `bridge_server.py` imports `mcp.server.mcpserver`, so it needs the MCP SDK that ships with the upstream `main` branch; if the import fails after a future upstream change, build from an older commit.
 
 ## Install
 
